@@ -95,3 +95,15 @@ pack_read_surface(
 ```
 
 The adapter requires a ready, error-free `read-surface/1.0` projection, copies **only** the enumerated bytes, and checks sizes and digests. It does **not** run a build, download external objects, or revalidate Kristal State semantics. See [Ecosystem Integration](Ecosystem-Integration).
+
+## Référence propriétaire — snapshot du 7 décembre 2026
+
+Library report contract, not semantic admission.
+
+### Reports
+
+The verified report distinguishes `integrity=verified`, `signature=absent|valid-untrusted|trusted`, `mode`, item count and size, manifest hash, signer ID, and `semantic_validation=not-performed`. The reader adds `container_sha256`; `pack` returns a verified snapshot report prior to enveloping.
+
+`inspect_header(path)` reads only the public header and returns `verified=False`. It cannot be used to decide that a file is safe or its key slots authentic.
+
+Source du dépôt : `docs/API.md` (extrait documentaire ; les résultats de test mentionnés sont ceux de la source, non réexécutés pour cette mise à jour).

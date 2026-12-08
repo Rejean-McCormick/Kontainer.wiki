@@ -77,3 +77,21 @@ python -m kristal_container export protected.kristal state/example.json example.
 ## Next
 
 Read [CLI Reference](CLI-Reference) for all commands, [Protection and Access](Protection-and-Access) for access models, and [Security Model](Security-Model) before using sensitive data.
+
+## Référence propriétaire — snapshot du 7 décembre 2026
+
+Target handoff and source-observed checks, not production deployment.
+
+### Repository responsibility and target handoff
+
+**Sole responsibility:** physical byte-integrity, optional encryption, recovery and portable file packaging, not semantic canonization, hosting or signing legitimate C2 grants.
+
+**Current implementation evidence:** `src/kristal_container/integration.py` has `pack_read_surface` requiring the exact `kristal.github-read-surface/1.0` projection, ready status, complete path/hash/byte budget agreement and member immutability. No remote write is performed.
+
+**Target interfaces:** Kit/Manager approved local read-surface → portable integrity-checked container → an independent verifier/reader; release classification and recipient rights are caller decisions.
+
+**Acceptance:** tampered input rejection, bad member path, duplicate member conflict, wrong password/recovery key, explicitly allowlisted recipient and recovery tests; any public export also requires a separate owner publication grant.
+
+**Snapshot constraints:** this environment has no installed `PyNaCl` (`nacl`) dependency, so runtime tests could not be collected. Do not interpret successful source inspection as cryptographic qualification.
+
+Source du dépôt : `docs/FINAL_SYSTEM_BRANCH03.md` (extrait documentaire ; les résultats de test mentionnés sont ceux de la source, non réexécutés pour cette mise à jour).

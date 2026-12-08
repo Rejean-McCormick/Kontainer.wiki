@@ -1,5 +1,13 @@
 # Kontainer
 
+> **December 7, 2026 snapshot update.** Kontainer 1.0.0rc1 provides local byte-integrity and optional encryption; the Branch 03 read-surface packaging interface is not semantic approval or a public release.
+
+- [Private Read Surface Packaging](Private-Read-Surface-Packaging)
+- [Architecture multilingue cible](Architecture-multilingue-cible)
+
+**Code snapshot status (October 27, 2026):** The October 27 consolidation did not change the software release line: it remains kristal-container 1.0.0rc1, not a new implementation version. See [Source-verified code status — October 27, 2026](Code-Status-2026-10-27) for source evidence and limitations.
+
+
 **Portable, verifiable, optionally encrypted `.kristal` files — with local-first tooling.**
 
 Kontainer is the documentation name used here for the **Kristal Container** engine. The supplied software distribution is **Kristal-Container 1.0.0rc1**, with the Python package `kristal_container` and the CLI `python -m kristal_container`. The product name used in this wiki does **not** imply that the repository, Python package, file extension, or format identifiers have been renamed.
@@ -65,3 +73,7 @@ The command-line tool does not accept secret values as command arguments. Unprot
 For production-sensitive use, review the [Security Model](Security-Model), [Key Management and Recovery](Key-Management-and-Recovery), and [Release Status](Release-Status-and-Roadmap) first.
 
 *Source baseline: `Kristal-Container 1.0.0rc1` repository documentation, code, and the supplied kOA Digital Ecosystem snapshot. This wiki is explanatory; the normative physical format contract is proposed in the repository's `docs/FORMAT.md`, pending Framework adoption.*
+
+## Contrôle des intégrations (27 octobre 2026)
+
+Voir [[Integration-Verification-2026-10-27]] pour les versions et frontières des dépôts satellites, avec preuves et limites.

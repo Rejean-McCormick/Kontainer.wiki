@@ -85,3 +85,17 @@ The private identity/signing key files use password-based encryption; the public
 | `130` | Cancelled |
 
 Do not use `inspect` as a substitute for `verify`. Also see [Key Management and Recovery](Key-Management-and-Recovery) and [Troubleshooting and FAQ](Troubleshooting-and-FAQ).
+
+## Référence propriétaire — snapshot du 7 décembre 2026
+
+Local interface contract, no implicit credentials.
+
+### Automation and Windows GUI flows
+
+Call the library directly from Manager for dialogs and hidden processes rather than injecting passwords into a command line. For child processes, use `subprocess` with an argument list, `shell=False`, explicit inherited pipes for passwords and an exit-code check before parsing JSON. Inherited-descriptor mechanisms differ between POSIX and Windows; prefer the Python API in Windows Manager.
+
+Descriptors must carry UTF-8 and reach EOF. Only one final LF or CRLF is stripped for automation. Passwords are never silently truncated.
+
+There is no separate graphical reader in this repository: Manager/Konstellation own the interface. No `.kristal` file association is installed.
+
+Source du dépôt : `docs/USAGE.md` (extrait documentaire ; les résultats de test mentionnés sont ceux de la source, non réexécutés pour cette mise à jour).

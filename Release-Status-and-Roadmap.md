@@ -1,5 +1,18 @@
 # Release Status and Roadmap
 
+## Snapshot rerun blocked — 2026-12-08
+
+The offline attempt `PYTHONPATH=src python -m pytest -q` stopped during test collection: `nacl` (PyNaCl) and `hypothesis` were absent from the execution environment, resulting in five collection errors. No test result for this rerun is claimed. Install the declared runtime and development dependencies in a controlled environment and rerun. The dated October owner record below is not invalidated or independently reproduced.
+
+> **December 7, 2026 update:** Kontainer 1.0.0rc1 provides local byte-integrity and optional encryption; the Branch 03 read-surface packaging interface is not semantic approval or a public release. See [Private Read Surface Packaging](Private-Read-Surface-Packaging). Dated evidence below retains its original scope.
+
+## October 27, 2026 — source-verified update
+
+The older sections below are retained for context; read the current code-backed checkpoint: [Source-verified code status — October 27, 2026](Code-Status-2026-10-27).
+
+**The October 27 consolidation did not change the software release line: it remains kristal-container 1.0.0rc1, not a new implementation version.**
+
+
 ## Current baseline: 1.0.0rc1
 
 The supplied distribution includes Python source, typed file-format schemas, installable wheel/sdist, documentation, an example open container, a test suite, and a CI workflow. Its **dated validation report (11 October 2026)** describes the following **locally recorded** outcomes:

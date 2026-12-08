@@ -58,3 +58,18 @@ Both Alice and Bob can decrypt independently. Authenticate the public key materi
 The library exposes optional provider interfaces but **does not ship a native TPM, WebAuthn, or organization KMS implementation**. A future hardware lock should always have a proven alternative recovery route. An organization may govern access through Konfid and a separately deployed KMS/HSM, but that is an architecture boundary, not a supported mode of this release. An approval quorum is not equivalent to cryptographic threshold-secret sharing.
 
 Related: [Protection and Access](Protection-and-Access), [Security Model](Security-Model), [Ecosystem Integration](Ecosystem-Integration).
+
+## Référence propriétaire — snapshot du 7 décembre 2026
+
+Recovery and compromise procedure; do not expose secrets.
+
+### Compromise
+
+- Suspected opening-secret compromise: create a new content key via `rewrap`, and distribute the new version to authorized users.
+- Compromised recipient identity: remove that recipient from the new envelope; create a new identity if needed.
+- Compromised signing key: revoke its trust in readers; qualify and sign new content with a different key. `rewrap` preserves an existing signature and is therefore not a new signature.
+- Compromised recovery method: create independent new recovery material and a new file.
+
+Encryption cannot revoke knowledge already obtained. Old copies and exported data may remain readable. A key service may reject **new** key deliveries but cannot erase keys already retrieved by a client.
+
+Source du dépôt : `docs/RECOVERY.md` (extrait documentaire ; les résultats de test mentionnés sont ceux de la source, non réexécutés pour cette mise à jour).

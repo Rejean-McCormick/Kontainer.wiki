@@ -1,5 +1,7 @@
 # Ecosystem Integration
 
+> **December 7, 2026 update:** Kontainer 1.0.0rc1 provides local byte-integrity and optional encryption; the Branch 03 read-surface packaging interface is not semantic approval or a public release. See [Private Read Surface Packaging](Private-Read-Surface-Packaging). Dated evidence below retains its original scope.
+
 Kontainer is the **physical container engine**, not the authority over Kristal semantics or cross-system business state. The supplied kOA Digital Ecosystem reference describes **Kristal v6** as a portable knowledge/state artifact layer, separate from runtime materializations and operational owners.
 
 ## Clear ownership

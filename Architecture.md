@@ -1,5 +1,24 @@
 # Architecture
 
+## Private read surface: what verification means
+
+The Local Kit adapter takes an already authorized projection, requires `ready=true` and `errors=[]`, selects exactly the listed files and compares their sizes and hashes before publication. It does not call a build, network or shell, requalify the projection's `surface_digest`, or fetch external materialization objects. The caller establishes provenance and scope.
+
+Opening a package authenticates/finalizes its byte representation, verifies all members and the applicable signature policy, then exposes a read-only private snapshot. `inspect` is only unauthenticated public claims. One keyholder can access the entire package: there is no per-member ACL. Separate incompatible reader audiences into different authorized packages. Explicit plaintext extraction is not an atomic directory transaction; protect the destination and do not equate GitHub visibility with encryption.
+
+Rewrap preserves the inner ZIP and carried states while replacing the physical encryption. Byte equality does not recompute Framework logical commitments; fresh semantic validation remains an independent step. See [Private Read Surface Packaging](Private-Read-Surface-Packaging).
+
+### Snapshot code landmarks (static review)
+
+- `src/kristal_container/integration.py` — `pack_read_surface`
+- `src/kristal_container/api.py` — `pack`, `Container`, `inspect_header`
+- `src/kristal_container/archive.py` — `inventory`, `build_archive`, `verify_archive`
+- `src/kristal_container/staging.py` — `EncryptedSpool`
+- `tests/test_integration.py` — `projection`, `test_read_surface_exact_bytes`, `test_read_surface_requires_ready`, `test_factor_provider_requires_secret_and_password`
+- `tests/test_security.py` — `split`, `join`, `archive_bytes`, `test_unsafe_names`
+
+Owner documentation: `docs/ARCHITECTURE.md`, `docs/INTEGRATION.md`. Test files are present in the snapshot; their execution was not repeated for this wiki review.
+
 Kontainer is a **single reusable engine** for the physical packaging of Kristal bytes. Its repository boundary exists to avoid reimplementing key handling and archive verification separately in Authoring Kit, Manager, and readers. No server is required for local open/password/recipient workflows.
 
 ## Internal module map

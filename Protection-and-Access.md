@@ -1,5 +1,18 @@
 # Protection and Access
 
+## Projection integrity versus access authorization
+
+`pack_read_surface` requires `kristal.github-read-surface/1.0`, `ready` exactly true, no errors, a bounded file list and matching declared file count and byte total. It checks path uniqueness, nonnegative integer size and a `sha256:` digest, then passes exact selected paths and expected member metadata to `pack`. Callers cannot override `selected` or `expected_members`. External blobs are not fetched; source projection authority is a caller responsibility.
+
+Opening grants access to the package as a whole; protect any plaintext export independently. An accepted package hash is neither a Framework logical commitment nor permission to distribute its contents. See [Private Read Surface Packaging](Private-Read-Surface-Packaging).
+
+### Snapshot code landmarks (static review)
+
+- `src/kristal_container/integration.py` — `pack_read_surface`
+- `tests/test_integration.py` — `projection`, `test_read_surface_exact_bytes`, `test_read_surface_requires_ready`, `test_factor_provider_requires_secret_and_password`
+
+Owner documentation: `docs/INTEGRATION.md`. Test files are present in the snapshot; their execution was not repeated for this wiki review.
+
 Kontainer separates **access to bytes**, **proof of origin**, and **recovery**. These dimensions are complementary, not a single ladder of “more secure” modes. All cryptographic policies must be evaluated by a trusted reader application.
 
 ## Profiles available in 1.0.0rc1

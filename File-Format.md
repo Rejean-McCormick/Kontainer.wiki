@@ -1,5 +1,12 @@
 # File Format — Proposed Container v1
 
+## Snapshot contract reference
+
+[Contract shapes in the snapshot](Snapshot-Contract-Reference). Descriptor shapes are not cryptographic assurance; use the native reader and verification rules.
+
+**Snapshot references:** `contracts/header.schema.json`, `contracts/manifest.schema.json`.
+
+
 **Status:** the `kristal.container/1` physical format is implemented by **Kristal-Container 1.0.0rc1** but is a **proposal for Kristal Framework adoption**, not an already adopted ecosystem standard. The repository's `docs/FORMAT.md` and schema files in `contracts/` contain the precise authoritative *implementation contract*; this wiki is an overview.
 
 ## The outer envelope

@@ -16,3 +16,16 @@
 - [Glossary](Glossary)
 
 *Implementation baseline: 1.0.0rc1; no independent crypto audit.*
+
+- [Source-verified code status — October 27, 2026](Code-Status-2026-10-27)
+
+- [[Vérification des intégrations satellites|Integration-Verification-2026-10-27]]
+
+**December 2026 updates**
+
+- [Private Read Surface Packaging](Private-Read-Surface-Packaging)
+- [Architecture multilingue cible](Architecture-multilingue-cible)
+
+- [Contract shapes in the snapshot](Snapshot-Contract-Reference)
+
+- [Page index](Page-Index)

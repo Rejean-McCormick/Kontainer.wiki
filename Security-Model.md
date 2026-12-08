@@ -39,3 +39,15 @@ The engine does **not** provide digital-rights management, malware scanning, sec
 Use a strong unique passphrase; maintain protected backups; rehearse independent recovery; pin external trusted signer keys; specify `require_encrypted` where needed; review dependencies; run real multi-OS tests; validate filesystem behavior and protected caches; arrange independent cryptographic review before production-critical deployment.
 
 See [Release Status and Roadmap](Release-Status-and-Roadmap) for gaps and [Troubleshooting and FAQ](Troubleshooting-and-FAQ) for operational answers.
+
+## Référence propriétaire — snapshot du 7 décembre 2026
+
+Threat model; independent cryptographic audit not claimed.
+
+### Downgrades and authenticity
+
+Envelope authentication protects against unauthorized changes. However, an actor authorized to decrypt may distribute an open version of the same signed content. Consumers that require confidentiality must enforce `require_encrypted=True` through an external policy. A manifest signature does not sign the recipient list.
+
+A valid signature with an embedded key is only `valid-untrusted`. Trusted keys must be authenticated/distributed separately. No automatic trust-on-first-use bootstrapping occurs.
+
+Source du dépôt : `docs/THREAT_MODEL.md` (extrait documentaire ; les résultats de test mentionnés sont ceux de la source, non réexécutés pour cette mise à jour).
