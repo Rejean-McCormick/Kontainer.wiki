@@ -1,5 +1,11 @@
 # Kontainer
 
+<!-- koa-wiki-source-review-20261223:begin -->
+> **Source review — 23 December 2026.** The captured version and Branch 03 private-read packaging scope remain coherent with the documented checkpoint.
+>
+> **Version/scope: ** 1.0.0rc1 (candidate container engine). See [Source review — 23 December 2026](Etat-du-snapshot-2026-12-23) for sources, limitations and dated evidence.
+<!-- koa-wiki-source-review-20261223:end -->
+
 > **December 7, 2026 snapshot update.** Kontainer 1.0.0rc1 provides local byte-integrity and optional encryption; the Branch 03 read-surface packaging interface is not semantic approval or a public release.
 
 - [Private Read Surface Packaging](Private-Read-Surface-Packaging)

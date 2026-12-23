@@ -1,5 +1,9 @@
 # Release Status and Roadmap
 
+<!-- koa-wiki-source-review-20261223:topic -->
+> **23 December 2026 source update.** The container packages bytes as a STORE/ZIP64 archive with integrity metadata, optional encryption and explicit trust; it is not semantic interpretation or a canon. [Source review — 23 December 2026](Etat-du-snapshot-2026-12-23).
+
+
 ## Snapshot rerun blocked — 2026-12-08
 
 The offline attempt `PYTHONPATH=src python -m pytest -q` stopped during test collection: `nacl` (PyNaCl) and `hypothesis` were absent from the execution environment, resulting in five collection errors. No test result for this rerun is claimed. Install the declared runtime and development dependencies in a controlled environment and rerun. The dated October owner record below is not invalidated or independently reproduced.
